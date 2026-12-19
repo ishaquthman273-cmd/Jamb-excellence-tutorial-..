@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b101b" />
+  <title>JET • JAMB Excellence Tutorial CBT</title>
+  <style>
+    :root{--bg:#0b101b;--card:#131b2c;--card2:#192338;--border:#26334d;--text:#eef2ff;--muted:#94a3b8;--accent:#3b82f6;--green:#10b981;--amber:#f59e0b;--red:#ef4444}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px;line-height:1.45}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,16,27,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .tag{font-size:11px;color:#93c5fd;font-weight:700}
+    .pill{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+    .pill.ok{color:#34d399;border-color:#065f46;background:#052e23}
+    .pill.warn{color:#fbbf24;border-color:#78350f;background:#2d1a05}
+    .countdown{margin-top:8px;font-size:13px;font-weight:700;color:#93c5fd;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+    main{max-width:800px;margin:0 auto;padding:14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+    .card2{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px}
+    .callout{background:#0f1f3d;border:1px solid #1d4ed8;border-radius:12px;padding:12px;margin:10px 0}
+    .remember{background:#0b2920;border:1px solid #047857;border-radius:12px;padding:12px;margin:10px 0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+    @media(max-width:600px){.grid2,.stats{grid-template-columns:1fr 1fr}}
+    .stat{background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:10px}
+    .val{font-size:19px;font-weight:800}
+    .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-weight:600;cursor:pointer;font-size:13px}
+    .btn-green{background:var(--green)}
+    .opt{width:100%;text-align:left;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:7px;cursor:pointer}
+    .opt.sel{border-color:var(--accent);background:#172554}
+    .opt.ok{border-color:var(--green);background:#0b2920}
+    .opt.bad{border-color:var(--red);background:#3b1219}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 10px;margin-top:5px}
+    table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+    th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+    .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+    .day{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:12px}
+    .day.done{border-color:var(--green);background:#0b2920}
+    .day.mock{border-color:var(--amber)}
+    nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,16,27,.98);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px}
+    nav.bottom button{background:none;border:none;color:var(--muted);padding:8px 4px;font-size:11px;font-weight:700;cursor:pointer}
+    nav.bottom button.active{color:#60a5fa;background:var(--card);border-radius:8px}
+    img.qimg{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--border)}
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <div>
+        <strong id="whoLabel">JET • Activation Gate</strong>
+        <div class="tag">JAMB Excellence Tutorial • Building Scholars. Securing Admissions.</div>
+      </div>
+      <div class="row" style="gap:6px">
+        <span class="pill" id="tokPill">Tokens: 0</span>
+        <span class="pill" id="qPill">Queue: 0</span>
+        <span class="pill warn" id="netPill">Offline</span>
+        <button class="btn-ghost" id="installBtn" style="display:none;padding:4px 9px;font-size:11px">Install</button>
+        <button class="btn-ghost" style="padding:4px 9px;font-size:11px" onclick="syncNow()">Sync</button>
+        <button class="btn-ghost" style="padding:4px 9px;font-size:11px" onclick="lockDevice()">Lock</button>
+      </div>
+    </div>
+    <div class="countdown row">
+      <span id="todayTxt">Today: --</span>
+      <span id="cdTxt">0 days 0 hours 0 minutes 0 seconds</span>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <nav class="bottom" id="navBar" style="display:none">
+    <button data-tab="study" class="active">Study</button>
+    <button data-tab="calendar">Calendar</button>
+    <button data-tab="mock">Mock</button>
+    <button data-tab="dyk">DYK Cards</button>
+    <button data-tab="admin">Admin</button>
+  </nav>
+
+  <script>
+    const BRAND_NAME = "JAMB Excellence Tutorial";
+    const BRAND_SHORT = "JET CBT";
+    const REG_KEY = "jet_key_registry_v1";
+    const SESSION_KEY = "jet_active_key_v1";
+    const PIN_KEY = "jet_admin_pin_v1";
+    const BANK_KEY = "jet_bank_cache_v1";
+    const BANK_VER_KEY = "jet_bank_ver_v1";
+    const DEVICE_KEY = "jet_device_tag_v1";
+
+    const DEFAULT_BANK = {
+      version: 1,
+      config: {
+        cohortStartDate: new Date().toISOString().split("T")[0],
+        sprintDays: 30,
+        allowStudentCustomDays: true,
+        defaultPerQuestionSec: 0,
+        mockPassPercent: 90,
+        syncEndpoint: ""
+      },
+      mockBank: [
+        { id: "mk1", subject: "Biology", topic: "Excretion", q: "Which organ produces urea from excess amino acids?", options: ["Kidney", "Liver", "Lung", "Skin"], answer: 1, note: "Liver forms urea; kidney excretes it." },
+        { id: "mk2", subject: "Physics", topic: "Hydrostatics", q: "When floating ice melts completely, the water level:", options: ["rises", "falls", "stays the same", "oscillates"], answer: 2, note: "Displaced weight equals melted mass." },
+        { id: "mk3", subject: "Chemistry", topic: "Acids, Bases & Salts", q: "Methyl orange in a solution of pH 12 is:", options: ["orange", "colourless", "yellow", "red"], answer: 2, note: "Methyl orange turns yellow in alkaline solutions." }
+      ],
+      topics: [
+        {
+          id: "bio-excretion",
+          subject: "Biology",
+          title: "Excretion",
+          
